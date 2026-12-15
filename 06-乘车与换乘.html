@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乘车与换乘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#193457;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{width:min(730px,94%);margin:24px auto 72px}header{position:relative;overflow:hidden;background:#f5eacb;border-radius:22px;padding:30px;isolation:isolate}svg{position:absolute;right:0;bottom:0;width:43%;z-index:-1}header b{font-size:13px;letter-spacing:2px}header b:before{content:'';display:inline-block;background:#d64632;width:12px;height:12px;border-radius:50%;margin-right:9px}h1{font-size:clamp(24px,4.5vw,36px);margin:12px 0 4px;line-height:1.35}header p{margin:0;width:59%;font-size:15px}nav,section,aside{background:white;border-radius:18px;padding:24px;margin:16px 0;box-shadow:0 2px 6px #14234508;border:1px solid #e3e5e2}nav,.row,footer,label{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between}nav{position:sticky;top:5px;z-index:3;padding:12px 20px;font-size:14px;flex-wrap:wrap}button{cursor:pointer;color:white;background:#214e88;min-height:48px;border:none;border-radius:12px;font:inherit;font-weight:650;flex:1}button:hover{filter:brightness(.92)}nav button,.light{background:#edf2f8;color:#254c7b}nav button{min-height:36px;width:36px;margin-left:6px;border-radius:50%}.on{background:#24568b;color:white}.ok{background:#e6f6ee!important;color:#116849!important;border-color:#83bfa4!important}.bad{background:#fff0ec!important;color:#ab3826!important;border-color:#eab09e!important}section,aside{scroll-margin-top:110px}section:focus,aside:focus{outline:none}.row{font-size:14px;color:#53657b}.row strong{color:#24568b}.row span{font-size:13px;padding:2px 8px;border-radius:7px}p{margin:12px 0}.ja{font:600 22px/1.9 "Yu Gothic","Hiragino Sans",sans-serif;margin:12px 0 18px}.gap{display:inline-block;border-bottom:2px solid #4476a2;width:2.4em;margin:0 4px;vertical-align:baseline}label{cursor:pointer;min-height:50px;border:1px solid #d9e0e7;border-radius:12px;margin-top:9px;padding:9px 14px;font-size:18px;gap:14px}label b{font:600 14px system-ui;color:#637691}input{accent-color:#27568e;width:18px;height:18px;margin:0 0 0 auto;order:2}label:has(:checked){background:#ecf4ff;border-color:#356898}label:has(:focus-visible){outline:2px solid #356898}small{font-size:13px;margin-left:auto}article{border-top:1px dashed #bccbd5;margin-top:20px;padding-top:14px;font-size:15px}article p{margin:6px 0}aside{background:#193c64;color:white}aside strong{font-size:26px}aside footer{margin-top:16px}#warn{color:#ac3526;flex-basis:100%}#warn:empty,[hidden]{display:none!important}#note{text-align:center;font-size:14px;color:#566781}
+@media(max-width:560px){main{margin-top:10px}section,aside{padding:17px}header{padding:18px 16px 84px}header p{width:100%;font-size:14px}svg{width:186px}nav{padding:10px;gap:4px}nav button{width:31px;min-height:33px;margin-left:4px}.ja{font-size:19px}label{font-size:17px;padding:8px 10px;gap:9px}small{font-size:12px}}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 320 164" aria-hidden="true">
+<circle cx="235" cy="52" r="37" fill="#ed7358"/>
+<path fill="#fffdf4" d="M30 54h67q-5-11-17-8-14-24-31 0-15-1-19 8M248 70h72V57q-16-14-29 2-9-4-15 4-17-3-28 7"/>
+<path fill="#6895b5" d="M0 145Q71 118 140 35h30q65 78 150 106v23H0"/>
+<path fill="#fffdf4" d="M100 79l40-44h30l40 44-29-14 2 15-23-18-14 24-4-20-23 17 5-15z"/>
+<path fill="#457c83" d="M0 127q68-46 155-6Q253 73 320 92v72H0"/>
+<path fill="#275269" d="M0 147q55-43 169-13 89-35 151-15v45H0"/>
+<path stroke="#193457" stroke-width="6" d="M43 146h277M107 146v18m82 0v-18m85 0v18"/>
+<path fill="#fff8de" d="M78 142v-17q1-13 18-13h224v30z"/>
+<path stroke="#d54d37" stroke-width="5" d="M78 134h242"/>
+<path stroke="#264464" stroke-width="9" stroke-dasharray="14 6" d="M84 123h236"/>
+<path stroke="#49647c" stroke-width="2" d="M158 112v30m90 0v-30"/>
+<path fill="#153952" d="M0 164l22-54 6 16 16-42 16 41h-8l20 39z"/>
+</svg>
+<b>日本語　 /　初级词汇　06</b><h1 id="heading"></h1><p id="goal"></p>
+</header>
+<nav><strong id="count" aria-live="polite"></strong><div id="jump"></div><div id="warn" role="alert"></div></nav>
+<aside hidden tabindex="-1" id="result"></aside>
+<div id="quiz"></div>
+<p id="note"></p><footer id="actions"></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const unit={"name":"乘车与换乘","goal":"根据行程和动作，选择上车、下车、换乘或错过车的说法。","summary":"乗る 上车　降りる 下车　乗り換える 换乘　乗り遅れる 没赶上","bank":[["从家里步行到车站后，我登上今天的第一辆公交车。","バス停でバスに_。",["降ります","乗り遅れます","乗ります","乗り換えます"],2,"从步行变成乘车，且成功上车，所以说「バスに乗ります」。",["「降ります」表示从车上下来。","「乗り遅れます」表示没赶上车。","","「乗り換えます」强调从一种车换到另一种车。"]],["学校到了，我在这一站下公交车，接下来步行。","ここでバスを_。",["降ります","乗り遅れます","乗り換えます","乗ります"],0,"离开公交车用「バスを降ります」。助词「を」标记离开的交通工具。",["","「乗り遅れます」表示没赶上车。","「乗り換えます」强调从一种车换到另一种车。","「乗ります」表示登上交通工具。"]],["朋友问怎么去机场。你告诉他要在东京站从电车换乘公交车。","東京駅で電車からバスに_。",["乗ります","乗り換えます","降ります","乗り遅れます"],1,"「電車からバスに」交代了原来的车和接下来要搭的车，完整表达换乘用「乗り換えます」。",["「乗ります」表示登上交通工具。","","「降ります」表示从车上下来。","「乗り遅れます」表示没赶上车。"]],["离末班车发车只剩一分钟。你提醒朋友，再不快点就赶不上了。","急がないと、終電に_よ。",["乗り換えます","降ります","乗ります","乗り遅れます"],3,"「急がないと」意为“如果不抓紧”。这里担心没赶上末班车，用「終電に乗り遅れます」。",["「乗り換えます」强调从一种车换到另一种车。","「降ります」表示从车上下来。","「乗ります」表示登上交通工具。",""]],["离岛旅行时，你先坐船。抵达小岛后，你要下船步行去旅馆。","島に着いたら、船を_。",["乗り遅れます","乗り換えます","降ります","乗ります"],2,"从船上下来也可以用「降ります」。和下车一样，离开的交通工具用「を」标记。",["「乗り遅れます」表示没赶上车。","「乗り換えます」强调从一种车换到另一种车。","","「乗ります」表示登上交通工具。"]]]};const bank=unit.bank;$('heading').textContent=unit.name;$('goal').textContent=unit.goal;
+const letters='ABCD',types=['基础理解','基础理解','日常情境','日常情境','新场景迁移'];
+let ids,picks,done,wrong,checking;
+function move(id){const el=$(id);el.focus({preventScroll:true});el.scrollIntoView({block:'start'})}
+function begin(list){
+ ids=list;picks={};done=checking=false;wrong=[];
+ $('result').hidden=true;$('result').innerHTML='';
+ $('quiz').innerHTML=ids.map((i,n)=>{
+ const [hint,line,opts]=bank[i];
+ return '<section id="q'+i+'" tabindex="-1" role="group" aria-labelledby="h'+i+' s'+i+'"><div class="row"><strong>第 '+(n+1)+' 题　·　'+types[i]+'</strong><span id="state'+i+'"></span></div><p id="h'+i+'">'+hint+'</p><div id="s'+i+'" class="ja" lang="ja">'+line.replaceAll('|','<br>').replaceAll('_','<span class="gap" aria-label="空格"></span>')+'</div>'+opts.map((o,k)=>'<label id="l'+i+k+'"><input type="radio" name="q'+i+'" onchange="selectAnswer('+i+','+k+')"><b>'+letters[k]+'</b><span lang="ja">'+o+'</span></label>').join('')+'</section>'
+ }).join('');
+ $('note').textContent='四选一 · 每题 1 分 · 交卷前可改选';
+ $('actions').innerHTML='<button onclick="grade()">交卷</button>';progress();window.scrollTo(0,0)
+}
+function selectAnswer(i,k){if(!done){picks[i]=k;progress()}}
+function progress(){
+ const missing=ids.filter(i=>picks[i]===undefined);
+ $('count').textContent=(done?'得分 ':ids.length<5?'重练 ':'已答 ')+(ids.length-(done?wrong:missing).length)+' / '+ids.length;
+ $('jump').innerHTML=ids.map((i,n)=>{
+ const state=done?(wrong.includes(i)?'bad':'ok'):missing.includes(i)?'':'on';
+ const status=$('state'+i);status.className=state;status.textContent=done?(state==='ok'?'答对':'答错'):state?'已答':'未答';
+ return '<button class="'+state+'" aria-label="第'+(n+1)+'题，'+status.textContent+'" onclick="move(&quot;q'+i+'&quot;)">'+(n+1)+'</button>'
+ }).join('');
+ $('warn').textContent=checking&&missing.length?'请补答第 '+missing.map(i=>ids.indexOf(i)+1).join('、')+' 题。':'';
+ return missing
+}
+function grade(){
+ if(done)return;checking=true;
+ const missing=progress();if(missing.length){move('q'+missing[0]);return}
+ done=true;wrong=ids.filter(i=>picks[i]!==bank[i][3]);progress();
+ ids.forEach(i=>{
+ const [hint,line,opts,a,why,notes]=bank[i];
+ opts.forEach((o,k)=>{
+ const l=$('l'+i+k);l.querySelector('input').disabled=true;l.style.cursor='default';
+ if(k===a||k===picks[i]){l.className=k===a?'ok':'bad';l.insertAdjacentHTML('beforeend','<small>'+(k===a?(k===picks[i]?'你选对了':'正确答案'):'你的选择')+'</small>')}
+ });
+ $('q'+i).insertAdjacentHTML('beforeend','<article><strong>你的选择 '+letters[picks[i]]+'　·　正确答案 '+letters[a]+'</strong><p>'+why+'</p>'+notes.map((s,k)=>s?'<p><b>'+letters[k]+'</b>　'+s+'</p>':'').join('')+'</article>')
+ });
+ const buttons=(wrong.length?'<button onclick="begin(wrong.slice())">只练错题</button>':'')+'<button class="light" onclick="startAll()">全部重做</button>';
+ $('result').hidden=false;$('result').innerHTML='<strong>本轮得分　'+(ids.length-wrong.length)+' / '+ids.length+'</strong><div>'+(wrong.length?'还有 '+wrong.length+' 题需要复习。点红色题号查看解析。':'全部答对！下方可以回顾每个选项的用法。')+'</div><footer>'+buttons+'</footer>';
+ $('note').textContent=unit.summary;
+ $('actions').innerHTML=buttons;move('result')
+}
+function startAll(){begin(bank.map((_,i)=>i))}
+startAll();
+</script>
+</html>
